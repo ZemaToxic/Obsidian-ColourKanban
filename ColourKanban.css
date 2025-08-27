@@ -1,0 +1,133 @@
+/*
+  Kanban-plugin column colors
+*/
+
+:root{
+  --kanban-ccolor-notstarted: rgb(92, 95, 119);
+  --kanban-ccolor-tostart: rgb(30, 102, 245);
+  --kanban-ccolor-inprogress: rgb(223, 142, 29);
+  --kanban-ccolor-tofix: rgb(255, 0, 0);
+  --kanban-ccolor-done: rgb(64, 160, 43);
+}
+
+.kanban-plugin__board {
+  display: flex !important;
+  align-items: flex-start;
+  justify-content: left;
+  padding: 1rem;
+  height: 100%;
+}
+
+.kanban-plugin__lane {
+  border: 2px solid;
+}
+
+.kanban-plugin__lane-grip,
+.kanban-plugin__lane-header-wrapper,
+.kanban-plugin__lane-title-count,
+.kanban-plugin__lane-settings-button {
+  color: white !important;
+}
+
+/*
+  Kanban-plugin UI improvements for new column colors
+*/
+
+.kanban-plugin__lane-header-wrapper,
+.kanban-plugin__item-button-wrapper,
+.kanban-plugin__item-form {
+  border: none;
+}
+
+.kanban-plugin__item {
+  border: none;
+}
+
+.kanban-plugin__new-item-button {
+  box-shadow: none !important;
+}
+
+.kanban-plugin__new-item-button:hover {
+  background-color: rgba(255,255,255,0.055);
+}
+
+.kanban-plugin__item-form
+.kanban-plugin__item-input {
+  background-color: transparent;
+}
+
+/*
+    Tag colouring for cards
+*/
+
+.kanban-plugin__item-wrapper:has(a.tag[href="#urgent" i]) {
+  border: 2px solid #bc5b5b;
+  border-radius: 6px;
+}
+
+.kanban-plugin__item-wrapper:has(a.tag[href="#urgent" i]) .kanban-plugin__item-title-wrapper {
+  background-color: #3c1c1c;
+}
+
+.kanban-plugin__item-wrapper:has(a.tag[href="#important" i]) {
+  border: 2px solid #D18E5F;
+  border-radius: 6px;
+}
+
+.kanban-plugin__item-wrapper:has(a.tag[href="#important" i]) .kanban-plugin__item-title-wrapper {
+  background-color: #382519;
+}
+
+/*
+    Tag colouring for lanes
+*/
+
+/* Not Started tag */
+.kanban-plugin__lane:has(a.tag[href="#notstarted" i])
+{
+  border-color: var(--kanban-ccolor-notstarted);
+}
+.kanban-plugin__lane:has(a.tag[href="#notstarted" i]) .kanban-plugin__lane-header-wrapper
+{
+  background-color: var(--kanban-ccolor-notstarted);
+}
+
+/* To Start tag */
+.kanban-plugin__lane:has(a.tag[href="#tostart" i])
+{
+  border-color: var(--kanban-ccolor-tostart);
+}
+.kanban-plugin__lane:has(a.tag[href="#tostart" i]) .kanban-plugin__lane-header-wrapper
+{
+  background-color: var(--kanban-ccolor-tostart);
+}
+
+/* In Progress tag */
+.kanban-plugin__lane:has(a.tag[href="#inprogress" i])
+{
+  border-color: var(--kanban-ccolor-inprogress);
+}
+.kanban-plugin__lane:has(a.tag[href="#inprogress" i]) .kanban-plugin__lane-header-wrapper
+{
+  background-color: var(--kanban-ccolor-inprogress);
+}
+
+/* To Fix tag */
+.kanban-plugin__lane:has(a.tag[href="#tofix" i])
+{
+  border-color: var(--kanban-ccolor-tofix);
+}
+.kanban-plugin__lane:has(a.tag[href="#tofix" i]) .kanban-plugin__lane-header-wrapper
+{
+  background-color: var(--kanban-ccolor-tofix);
+}
+
+/* Done tag */
+.kanban-plugin__lane:has(a.tag[href="#done" i])
+{
+  border-color: var(--kanban-ccolor-done);
+}
+.kanban-plugin__lane:has(a.tag[href="#done" i]) .kanban-plugin__lane-header-wrapper
+{
+  background-color: var(--kanban-ccolor-done);
+}
